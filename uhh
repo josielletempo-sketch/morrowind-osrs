@@ -1,0 +1,47 @@
+@PluginDescriptor(
+    name = "Morrowind Potion Sound",
+    description = "Plays Morrowind potion sound when drinking potions",
+    enabledByDefault = false
+)
+@PluginInvocation
+public class PotionSoundPlugin extends Plugin
+{
+    private static final String MORROWIND_POTION_SOUND = "morrowind_potion_sound.wav"; // Your sound file path
+
+    @Inject
+    private Client client;
+
+    @Inject
+    private AudioPlayer audioPlayer; // RuneLite's audio system
+
+    @Subscribe
+    public void onPotionDrink(PotionDrinkEvent event)
+    {
+        // Check if the event is valid (potion drink event)
+        if (event != null)
+        {
+            // Play custom sound
+            playMorrowindPotionSound();
+        }
+    }
+
+    private void playMorrowindPotionSound()
+    {
+        // Play the sound here (assuming you have the sound file in resources)
+        try
+        {
+            URL soundURL = getClass().getResource("/sounds/" + MORROWIND_POTION_SOUND);
+            if (soundURL != null)
+            {
+                AudioInputStream audioStream = AudioSystem.getAudioInputStream(soundURL);
+                Clip clip = AudioSystem.getClip();
+                clip.open(audioStream);
+                clip.start();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+}
